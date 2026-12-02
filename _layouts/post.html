@@ -2,9 +2,12 @@
 layout: default
 ---
 <article class="page post">
-  <a class="back-link" href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">←</span> All writing</a>
   <header class="page-heading">
-    <p class="eyebrow"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+    <p class="byline">
+      <span>{{ site.author }}</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    </p>
     <h1>{{ page.title }}</h1>
   </header>
   <div class="prose">{{ content }}</div>

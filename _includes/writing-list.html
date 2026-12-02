@@ -1,12 +1,70 @@
-<ul{% unless include.compact %} class="writing-list"{% endunless %}>
-  {% for item in site.data.writing %}
-  <li>
-    {% if include.compact %}
-    <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
-    {% else %}
-    <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time>
-    <div><h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3></div>
-    {% endif %}
-  </li>
-  {% endfor %}
+{% comment %}
+Curated writing lives in _data/writing.yml, newest first.
+Posts missing from that file still appear: newer ones above it, older ones below.
+Tags stay at column 0 so Markdown pages do not treat the list as a code block.
+{% endcomment %}
+{%- assign writing_urls = site.data.writing | map: "url" -%}
+{%- assign latest_listed = site.data.writing.first.date | date: "%s" | plus: 0 -%}
+{%- assign list_open = false -%}
+{%- assign shown_year = "" -%}
+{%- for post in site.posts -%}
+{%- assign stamp = post.date | date: "%s" | plus: 0 -%}
+{%- unless writing_urls contains post.url -%}
+{%- if stamp > latest_listed -%}
+{%- assign item_year = post.date | date: "%Y" -%}
+{%- if item_year != shown_year -%}
+{%- if list_open -%}
 </ul>
+{%- endif -%}
+<p class="year">{{ item_year }}</p>
+<ul class="entry-list">
+{%- assign list_open = true -%}
+{%- assign shown_year = item_year -%}
+{%- endif -%}
+<li>
+<a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d' }}</time>
+</li>
+{%- endif -%}
+{%- endunless -%}
+{%- endfor -%}
+{%- for item in site.data.writing -%}
+{%- assign item_year = item.date | date: "%Y" -%}
+{%- if item_year != shown_year -%}
+{%- if list_open -%}
+</ul>
+{%- endif -%}
+<p class="year">{{ item_year }}</p>
+<ul class="entry-list">
+{%- assign list_open = true -%}
+{%- assign shown_year = item_year -%}
+{%- endif -%}
+<li>
+<a class="entry-title" href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+<time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d' }}</time>
+</li>
+{%- endfor -%}
+{%- for post in site.posts -%}
+{%- assign stamp = post.date | date: "%s" | plus: 0 -%}
+{%- unless writing_urls contains post.url -%}
+{%- if stamp <= latest_listed -%}
+{%- assign item_year = post.date | date: "%Y" -%}
+{%- if item_year != shown_year -%}
+{%- if list_open -%}
+</ul>
+{%- endif -%}
+<p class="year">{{ item_year }}</p>
+<ul class="entry-list">
+{%- assign list_open = true -%}
+{%- assign shown_year = item_year -%}
+{%- endif -%}
+<li>
+<a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d' }}</time>
+</li>
+{%- endif -%}
+{%- endunless -%}
+{%- endfor -%}
+{%- if list_open -%}
+</ul>
+{%- endif -%}

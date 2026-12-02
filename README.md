@@ -1,6 +1,6 @@
 # Antone King's personal site
 
-A small, content-led Jekyll site deployed through the existing GitHub Pages workflow. The custom layouts use the existing Jekyll/Minima dependency set; no JavaScript framework, build service, analytics, or external fonts are required.
+A small, content-led Jekyll site deployed through the existing GitHub Pages workflow. The custom layouts use the existing Jekyll/Minima dependency set. No JavaScript framework, build service, or analytics. Display, text, and mono faces are self-hosted OFL fonts (Instrument Serif, DM Sans, JetBrains Mono) with system fallbacks.
 
 ## Local development
 
@@ -21,7 +21,7 @@ The workflow deploys pushes to `main`. A local branch/build does not publish any
 
 ## Content
 
-- `index.md`: personal introduction; the home layout pulls in writing and project lists.
+- `index.md`: personal introduction. The home layout is a single column: that line, social links, the writing list, then the project directory.
 - `_posts/`: dated Markdown posts. Preserve existing dates/permalinks when editing published writing.
 - `blog.md`: Writing archive, retaining its original `/blog/` URL.
 - `_data/writing.yml`, `_includes/writing-list.html`: the same curated writing titles and links on Home and Writing.
@@ -32,7 +32,7 @@ The workflow deploys pushes to `main`. A local branch/build does not publish any
 
 Add posts using `YYYY-MM-DD-title.md`, with `layout: post`, a title, and a date in front matter. The RSS feed updates automatically. Add entries to `_data/writing.yml` to change the curated writing list on both Home and Writing.
 
-The homepage project directory lists SamSeesSheep and Mya Harness. A project's `external_url` sets its primary destination. Mya Harness remains plain text until a public repository URL is provided.
+The homepage project directory lists SheepBench, SamSeesSheep, and Mya Harness. A project's `external_url` sets its primary destination. Mya Harness remains plain text until a public repository URL is provided.
 
 ## Project status and privacy
 
@@ -46,7 +46,7 @@ Before adding a public Pixel Lab demo:
 4. Verify the pinned Pyodide and CodeMirror CDN resources, record third-party licenses, and test slow-network/error states. The demo needs network access for its runtime unless those dependencies are vendored.
 5. Check keyboard interaction, small-screen layout, first-load time, and every lesson in a clean browser. Link the demo only after those checks pass.
 
-The production site contains no dead demo buttons or localhost links. Contact uses the email and social accounts already present in `_config.yml`.
+The production site contains no dead demo buttons or localhost links. `/contact/` uses the email and social accounts already present in `_config.yml`. The barn portrait remains at `assets/images/antone-king.jpg`; the homepage no longer places it beside the introduction.
 
 ## Updating the Library
 
