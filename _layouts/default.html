@@ -5,31 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% seo %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    <meta name="theme-color" content="#f6f5f1">
+    <meta name="theme-color" content="#fdfcfa">
     {% feed_meta %}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="site-shell">
-      <header class="site-header">
-        <a class="site-name" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Antone King</a>
-        <nav aria-label="Main navigation">
-          <a href="{{ '/blog/' | relative_url }}"{% if page.section == 'writing' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
+    <header class="site-header">
+      <div class="col header-bar">
+        <a class="wordmark" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.section == 'writing' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
           <a href="{{ '/' | relative_url }}#projects-heading">Projects</a>
           <a href="{{ '/library/' | relative_url }}"{% if page.section == 'library' %} aria-current="page"{% endif %}>Library</a>
+          <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
         </nav>
-      </header>
-      <main id="main" tabindex="-1">{{ content }}</main>
-      <footer class="site-footer" id="contact">
-        <div>
-          <a href="mailto:{{ site.email }}">Contact <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="footer-links" aria-label="Elsewhere">
-          <a href="https://github.com/{{ site.github_username }}">GitHub</a>
-          <a href="https://twitter.com/{{ site.twitter_username }}">Twitter</a>
-          <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-        </div>
-      </footer>
-    </div>
+      </div>
+    </header>
+    <main id="main" class="col" tabindex="-1">{{ content }}</main>
+    <footer class="site-footer" id="contact">
+      <div class="col">
+        <p>© {{ site.time | date: '%Y' }} {{ site.author }}</p>
+      </div>
+    </footer>
   </body>
 </html>
