@@ -23,6 +23,13 @@
   src: url("{{ '/assets/fonts/dm-sans.woff2' | relative_url }}") format("woff2");
 }
 @font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("{{ '/assets/fonts/dm-sans-italic.woff2' | relative_url }}") format("woff2");
+}
+@font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 400;
@@ -177,7 +184,6 @@ h1 {
   letter-spacing: 0;
   line-height: 1.4;
 }
-#projects-heading { scroll-margin-top: 72px; }
 .entry-list { margin: 0; padding: 0; list-style: none; }
 .entry-list li {
   display: flex;
