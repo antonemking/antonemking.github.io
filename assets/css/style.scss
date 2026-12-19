@@ -471,7 +471,6 @@ span.entry-title { color: var(--muted); }
   background: var(--heading);
   border-radius: 8px;
 }
-.grimace-credit { color: var(--muted); font-size: 14px; line-height: 1.65; }
 .grimace-sample svg { display: block; width: 100%; height: auto; border-radius: 8px; }
 .grimace-sample:has(input:not(:checked)) g { display: none; }
 .grimace-film figcaption,
@@ -520,9 +519,44 @@ span.entry-title { color: var(--muted); }
   .grimace-controls:not([hidden]) { order: -1; flex-basis: 100%; }
   .grimace-film figcaption { gap: 0 8px; font-size: 13px; }
 }
-@media (max-width: 357px) {
-  .grimace-film figcaption { font-size: 12px; }
+@media (max-width: 399px) {
+  .grimace-recording { display: none; }
 }
+.grimace-prompt {
+  margin-bottom: 2rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.grimace-prompt button {
+  float: right;
+  margin: 0 0 4px 12px;
+  min-width: 7.5rem;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--title);
+  color: var(--paper);
+  font: 600 14px/1.5 var(--sans);
+  cursor: pointer;
+}
+.grimace-prompt button:hover { background: var(--heading); }
+.grimace-prompt summary { color: var(--title); }
+.grimace-prompt summary::marker { color: var(--muted); }
+.grimace-prompt summary span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.grimace-prompt-text {
+  margin: 1rem 0 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.grimace-prompt a { font-size: 14px; }
 .grimace-film ~ p code { white-space: nowrap; }
 .grimace-film ~ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 600px) {

@@ -36,7 +36,9 @@ Add posts using `YYYY-MM-DD-title.md`, with `layout: post`, a title, and a date 
 
 `/grimace/` is a static project page. Only the visitor's local process runs inference. The model stays outside the website repository and is available by request.
 
-The 23-second hero combines the Grimace One flashlight footage and response map with tracking overlays and the original Twitter filmstrip. The inset counts the sheep in focus. On small screens, the caption repeats that count using the frame changes in `_data/grimace_focus.json`. Update that file with the 720p and 1080p exports and the poster at 2.1 seconds. Keep the final scene’s credit on the page. Reduced-motion and data-saver visitors can start the film using the video controls.
+The 23-second hero combines the Grimace One flashlight footage and response map with tracking overlays and the original Twitter filmstrip. The inset counts the sheep in focus. On small screens, the caption repeats that count using the frame changes in `_data/grimace_focus.json`. Update that file with the 720p and 1080p exports and the poster at 2.1 seconds. The caption links to the final scene’s attribution in `grimace/credits.md`. Reduced-motion and data-saver visitors can start the film using the video controls.
+
+Edit `grimace/setup.txt` to change the coding assistant prompt. Jekyll includes the same text on the project page so visitors can read or copy it without another request.
 
 To reproduce the example, copy `grimace/serve.py`, `grimace/compose.yaml` and `grimace/sheep.jpg` to a separate directory with the private `grimace.onnx` export. Follow the page instructions there. The sample is a square frame from the public Grimace One demo. The response in `_data/grimace.json` drives both the static SVG overlay and `/grimace/example.json`. Refresh them together when changing the sample.
 
