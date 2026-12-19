@@ -23,6 +23,7 @@ show_excerpts: true
 
 lang: en
 exclude:
+  - grimace/grimace.onnx
   - README.md
   - vendor
   - Gemfile

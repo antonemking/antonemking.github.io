@@ -1,3 +1,8 @@
+- title: Grimace One
+  url: /grimace/
+  status: Research prototype
+  category: Computer vision · Animal welfare
+  summary: A local API for measuring 36 facial landmarks on sheep.
 - title: SheepBench
   external_url: https://www.sheepbench.com
   status: Public benchmark

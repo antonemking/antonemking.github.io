@@ -1,7 +1,7 @@
 <ul class="project-list">
   {% for project in site.data.projects %}
   <li{% if project.featured %} class="featured-list-item"{% endif %}>
-    <div class="entry-heading"><h3>{% if project.external_url %}<a href="{{ project.external_url | escape }}">{{ project.title | escape }} <span aria-hidden="true">↗</span></a>{% else %}{{ project.title | escape }}{% endif %}</h3><span class="entry-date">{{ project.status }}</span></div>
+    <div class="entry-heading"><h3>{% if project.url %}<a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>{% elsif project.external_url %}<a href="{{ project.external_url | escape }}">{{ project.title | escape }} <span aria-hidden="true">↗</span></a>{% else %}{{ project.title | escape }}{% endif %}</h3><span class="entry-date">{{ project.status }}</span></div>
     <p class="entry-type">{{ project.category }}</p>
     <p>{{ project.summary }}</p>
     {% if project.evidence %}<p class="evidence-note">{{ project.evidence }}</p>{% endif %}

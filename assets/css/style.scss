@@ -459,3 +459,27 @@ span.entry-title { color: var(--muted); }
   .col { max-width: none; }
   a { color: black; }
 }
+
+/* The sample and its API response use the same pixel coordinates. */
+.grimace-sample { margin: 0 0 1.75em; }
+.grimace-sample svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+.grimace-sample:has(input:not(:checked)) g { display: none; }
+.grimace-sample figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.grimace-sample label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.grimace-sample input { margin: 0; accent-color: var(--muted); }
+.grimace-sample ~ p code { white-space: nowrap; }
+.grimace-sample ~ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .grimace-sample ~ pre { font-size: 12px; padding: 14px; }
+}
+@media (max-width: 340px) {
+  .grimace-sample ~ pre { font-size: 11px; }
+}

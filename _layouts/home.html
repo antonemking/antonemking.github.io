@@ -16,7 +16,9 @@ layout: default
     <ul class="entry-list">
       {% for project in site.data.projects %}
       <li>
-        {% if project.external_url %}
+        {% if project.url %}
+        <a class="entry-title" href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+        {% elsif project.external_url %}
         <a class="entry-title" href="{{ project.external_url | escape }}">{{ project.title | escape }}</a>
         {% else %}
         <span class="entry-title">{{ project.title | escape }}</span>

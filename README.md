@@ -26,13 +26,17 @@ The workflow deploys pushes to `main`. A local branch/build does not publish any
 - `blog.md`: Writing archive, retaining its original `/blog/` URL.
 - `_data/writing.yml`, `_includes/writing-list.html`: the same curated writing titles and links on Home and Writing.
 - `projects.md`, `projects/`: redirects for bookmarked project URLs; SamSeesSheep goes directly to GitHub and the other routes return to the homepage project directory.
-- `_data/projects.yml`: homepage project directory; only verified public repository or project-site destinations use `external_url`. Projects without one remain plain text.
+- `_data/projects.yml` lists projects on the homepage. Use `url` for a local page and `external_url` for a verified public destination. Entries without either stay plain text.
 - `library.html`, `_data/books.yml`: reading list, grouped by reading status; only confirmed books are listed.
 - `_layouts/`, `assets/css/style.scss`: accessible layouts and responsive styling.
 
 Add posts using `YYYY-MM-DD-title.md`, with `layout: post`, a title, and a date in front matter. The RSS feed updates automatically. Add entries to `_data/writing.yml` to change the curated writing list on both Home and Writing.
 
-The homepage project directory lists SheepBench, SamSeesSheep, and Mya Harness. A project's `external_url` sets its primary destination. Mya Harness remains plain text until a public repository URL is provided.
+## Grimace One
+
+`/grimace/` is a static project page. Only the visitor's local process runs inference. The model stays outside the website repository and is available by request.
+
+To reproduce the example, copy `grimace/serve.py`, `grimace/compose.yaml` and `grimace/sheep.jpg` to a separate directory with the private `grimace.onnx` export. Follow the page instructions there. The sample is a square frame from the public Grimace One demo. The response in `_data/grimace.json` drives both the static SVG overlay and `/grimace/example.json`. Refresh them together when changing the sample.
 
 ## Project status and privacy
 

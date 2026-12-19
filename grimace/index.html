@@ -1,0 +1,41 @@
+---
+layout: page
+permalink: /grimace/
+title: Grimace One
+eyebrow: Independent research
+description: Run a local API that finds 36 facial landmarks on a sheep. See a real prediction, download the Python script and Docker Compose file, and request the model.
+intro: I built Grimace One to study small changes in the faces of the sheep on my farm, from a blink to a shift in ear position.
+---
+{% assign sample = site.data.grimace %}
+<figure class="grimace-sample">
+  <svg viewBox="0 0 {{ sample.width }} 624" role="img" aria-label="A sheep facing the camera in my pasture, with predicted points along its ears, eyes, muzzle and jaw.">
+    <image href="{{ '/grimace/sheep.jpg' | relative_url }}" width="{{ sample.width }}" height="{{ sample.height }}"/>
+    <g fill="#ffcd69" stroke="#251d0c" stroke-width="1.5">
+      {% for point in sample.landmarks %}<circle cx="{{ point.x }}" cy="{{ point.y }}" r="4.5"><title>{{ point.name | escape }}</title></circle>
+      {% endfor %}
+    </g>
+  </svg>
+  <figcaption>
+    <label><input type="checkbox" checked> Show {{ sample.landmarks.size }} landmarks</label>
+    <span><a href="sheep.jpg">Full image</a> · <a href="example.json">View JSON</a></span>
+  </figcaption>
+</figure>
+
+<p>Each dot marks a point on the face. By comparing those points across video frames, I can measure how far an eyelid closes or how an ear moves. Results vary across flocks. The model doesn’t score pain.</p>
+
+<h2>Run it locally</h2>
+<p><a href="mailto:{{ site.email }}?subject=Grimace%20One%20model%20request">Email me for the model</a> and tell me what you’d like to study. The API runs on your computer. Your images stay there.</p>
+
+<p>Save <code>grimace.onnx</code> in a new folder with the <a href="serve.py" download>Python script</a>, <a href="compose.yaml" download>Docker Compose file</a> and <a href="sheep.jpg" download>sample JPEG</a>. Start Docker and run this command in that folder.</p>
+
+<pre><code>docker compose up --wait</code></pre>
+
+<h2>Call the API</h2>
+<p>Send a square JPEG with one face centered in the frame. Keep both ears and the muzzle in view.</p>
+
+<pre><code>curl -fsS \
+  -H 'Content-Type: image/jpeg' \
+  --data-binary @sheep.jpg \
+  http://127.0.0.1:8765/v1/landmarks</code></pre>
+
+<p>The <a href="example.json">JSON response</a> gives each point’s name, pixel coordinates and confidence. Coordinates start at the top left of the image. Run <code>docker compose down</code> when you’re finished.</p>
