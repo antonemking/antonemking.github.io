@@ -486,6 +486,43 @@ span.entry-title { color: var(--muted); }
 }
 .grimace-sample label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
 .grimace-sample input { margin: 0; accent-color: var(--muted); }
+.grimace-film figcaption { align-items: center; margin-top: 5px; }
+.grimace-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 6px;
+}
+.grimace-film video:not([controls]) { cursor: pointer; }
+.grimace-controls button {
+  padding: 8px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.grimace-controls button:hover { color: var(--heading); }
+.grimace-controls svg { display: block; width: 18px; height: 18px; }
+.grimace-controls .pause,
+.grimace-controls.playing .play { display: none; }
+.grimace-controls.playing .pause { display: block; }
+.grimace-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  padding: 12px 0;
+  box-sizing: content-box;
+  accent-color: var(--muted);
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .grimace-controls:not([hidden]) { order: -1; flex-basis: 100%; }
+  .grimace-film figcaption { gap: 0 8px; font-size: 13px; }
+}
+@media (max-width: 357px) {
+  .grimace-film figcaption { font-size: 12px; }
+}
 .grimace-film ~ p code { white-space: nowrap; }
 .grimace-film ~ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
