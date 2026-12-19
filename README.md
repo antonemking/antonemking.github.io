@@ -36,6 +36,8 @@ Add posts using `YYYY-MM-DD-title.md`, with `layout: post`, a title, and a date 
 
 `/grimace/` is a static project page. Only the visitor's local process runs inference. The model stays outside the website repository and is available by request.
 
+The hero uses both exports of the 23-second Twitter demo, with the 720p version for smaller screens and the 1080p master for desktop. The poster comes from 2.1 seconds into that recording. Keep the final scene’s credit on the page. Reduced-motion and data-saver visitors can start the film using the video controls.
+
 To reproduce the example, copy `grimace/serve.py`, `grimace/compose.yaml` and `grimace/sheep.jpg` to a separate directory with the private `grimace.onnx` export. Follow the page instructions there. The sample is a square frame from the public Grimace One demo. The response in `_data/grimace.json` drives both the static SVG overlay and `/grimace/example.json`. Refresh them together when changing the sample.
 
 ## Project status and privacy

@@ -3,25 +3,25 @@ layout: page
 permalink: /grimace/
 title: Grimace One
 eyebrow: Independent research
+image: /grimace/demo-poster.jpg
 description: Run a local API that finds 36 facial landmarks on a sheep. See a real prediction, download the Python script and Docker Compose file, and request the model.
 intro: I built Grimace One to study small changes in the faces of the sheep on my farm, from a blink to a shift in ear position.
 ---
-{% assign sample = site.data.grimace %}
-<figure class="grimace-sample">
-  <svg viewBox="0 0 {{ sample.width }} 624" role="img" aria-label="A sheep facing the camera in my pasture, with predicted points along its ears, eyes, muzzle and jaw.">
-    <image href="{{ '/grimace/sheep.jpg' | relative_url }}" width="{{ sample.width }}" height="{{ sample.height }}"/>
-    <g fill="#ffcd69" stroke="#251d0c" stroke-width="1.5">
-      {% for point in sample.landmarks %}<circle cx="{{ point.x }}" cy="{{ point.y }}" r="4.5"><title>{{ point.name | escape }}</title></circle>
-      {% endfor %}
-    </g>
-  </svg>
+<figure class="grimace-film">
+  <video width="1920" height="1080" muted playsinline loop controls preload="none"
+         poster="{{ '/grimace/demo-poster.jpg' | relative_url }}"
+         aria-label="Grimace One tracking sheep’s ears and eyes in pasture and barn recordings">
+    <source src="{{ '/grimace/demo-mobile.mp4' | relative_url }}" media="(max-width: 768px)" type="video/mp4">
+    <source src="{{ '/grimace/demo.mp4' | relative_url }}" type="video/mp4">
+  </video>
   <figcaption>
-    <label><input type="checkbox" checked> Show {{ sample.landmarks.size }} landmarks</label>
-    <span><a href="sheep.jpg">Full image</a> · <a href="example.json">View JSON</a></span>
+    <span>Recorded demo · 23 seconds</span>
+    <a href="{{ '/grimace/demo.mp4' | relative_url }}">Open video ↗</a>
   </figcaption>
 </figure>
+<script src="{{ '/assets/js/grimace-film.js' | relative_url }}" defer></script>
 
-<p>Each dot marks a point on the face. By comparing those points across video frames, I can measure how far an eyelid closes or how an ear moves. Results vary across flocks. The model doesn’t score pain.</p>
+<p>I track 36 points on each sheep’s face. By comparing their positions across frames, I can measure how far an eyelid closes or how an ear moves. Results vary across flocks. The model doesn’t score pain.</p>
 
 <h2>Run it locally</h2>
 <p><a href="mailto:{{ site.email }}?subject=Grimace%20One%20model%20request">Email me for the model</a> and tell me what you’d like to study. The API runs on your computer. Your images stay there.</p>
@@ -39,3 +39,22 @@ intro: I built Grimace One to study small changes in the faces of the sheep on m
   http://127.0.0.1:8765/v1/landmarks</code></pre>
 
 <p>The <a href="example.json">JSON response</a> gives each point’s name, pixel coordinates and confidence. Coordinates start at the top left of the image. Run <code>docker compose down</code> when you’re finished.</p>
+
+{% assign sample = site.data.grimace %}
+<figure class="grimace-sample">
+  <svg viewBox="0 0 {{ sample.width }} 624" role="img" aria-label="A sheep facing the camera in my pasture, with predicted points along its ears, eyes, muzzle and jaw.">
+    <image href="{{ '/grimace/sheep.jpg' | relative_url }}" width="{{ sample.width }}" height="{{ sample.height }}"/>
+    <g fill="#ffcd69" stroke="#251d0c" stroke-width="1.5">
+      {% for point in sample.landmarks %}<circle cx="{{ point.x }}" cy="{{ point.y }}" r="4.5"><title>{{ point.name | escape }}</title></circle>
+      {% endfor %}
+    </g>
+  </svg>
+  <figcaption>
+    <label><input type="checkbox" checked> Show {{ sample.landmarks.size }} landmarks</label>
+    <span><a href="sheep.jpg">Full image</a> · <a href="example.json">View JSON</a></span>
+  </figcaption>
+</figure>
+
+<p class="grimace-credit">Field recordings by Lorewood Labs. The final scene adds tracking overlays to
+  <a href="https://doi.org/10.3390/ani15091310">supplementary footage by Konold &amp; Phelan, <i>Animals</i> (2025)</a>.
+  © Crown (United Kingdom) 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>

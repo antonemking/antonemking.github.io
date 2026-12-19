@@ -460,10 +460,21 @@ span.entry-title { color: var(--muted); }
   a { color: black; }
 }
 
-/* The sample and its API response use the same pixel coordinates. */
+/* Give the demo room for the tracking panel while keeping the text in the reading column. */
+.grimace-film,
 .grimace-sample { margin: 0 0 1.75em; }
+.grimace-film { margin-inline: clamp(-128px, calc(384px - 50vw), 0px); }
+.grimace-film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--heading);
+  border-radius: 8px;
+}
+.grimace-credit { color: var(--muted); font-size: 14px; line-height: 1.65; }
 .grimace-sample svg { display: block; width: 100%; height: auto; border-radius: 8px; }
 .grimace-sample:has(input:not(:checked)) g { display: none; }
+.grimace-film figcaption,
 .grimace-sample figcaption {
   display: flex;
   justify-content: space-between;
@@ -475,11 +486,11 @@ span.entry-title { color: var(--muted); }
 }
 .grimace-sample label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
 .grimace-sample input { margin: 0; accent-color: var(--muted); }
-.grimace-sample ~ p code { white-space: nowrap; }
-.grimace-sample ~ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.grimace-film ~ p code { white-space: nowrap; }
+.grimace-film ~ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
-  .grimace-sample ~ pre { font-size: 12px; padding: 14px; }
+  .grimace-film ~ pre { font-size: 12px; padding: 14px; }
 }
 @media (max-width: 340px) {
-  .grimace-sample ~ pre { font-size: 11px; }
+  .grimace-film ~ pre { font-size: 11px; }
 }
