@@ -318,7 +318,8 @@ span.entry-title { color: var(--muted); }
   font-family: var(--mono);
   font-size: 0.875em;
 }
-.prose pre {
+.prose pre,
+.grimace-prompt {
   margin: 2em 0;
   padding: 1.5em;
   overflow-x: auto;
@@ -522,46 +523,52 @@ span.entry-title { color: var(--muted); }
 @media (max-width: 399px) {
   .grimace-recording { display: none; }
 }
-.grimace-prompt {
-  margin-bottom: 2rem;
-  padding: 1rem 0;
-  border-block: 1px solid var(--line);
-  font-size: 16px;
-  line-height: 1.5;
+.grimace-prompt figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -0.5em 0 1em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid #343f34;
+  color: #bbc9bb;
+  font: 500 14px/1.4 var(--sans);
 }
-.grimace-prompt button {
-  float: right;
-  margin: 0 0 4px 12px;
-  min-width: 7.5rem;
-  padding: 10px 12px;
+.grimace-prompt button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 7.5em;
+  padding: 9px 0;
   border: 0;
-  border-radius: 6px;
-  background: var(--title);
+  background: none;
   color: var(--paper);
-  font: 600 14px/1.5 var(--sans);
+  font: inherit;
+  white-space: nowrap;
   cursor: pointer;
 }
-.grimace-prompt button:hover { background: var(--heading); }
-.grimace-prompt summary { color: var(--title); }
-.grimace-prompt summary::marker { color: var(--muted); }
-.grimace-prompt summary span {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 400;
+.grimace-prompt button:not([hidden]) + a { display: none; }
+.grimace-prompt button:hover,
+.grimace-prompt a { color: var(--gold-bright); }
+.grimace-prompt :focus-visible { outline-color: var(--paper); }
+.grimace-prompt code::selection { color: var(--ink); }
+.grimace-prompt [role="status"]:not(:empty) { margin-top: 1em; }
+.grimace-prompt pre {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
 }
-.grimace-prompt-text {
-  margin: 1rem 0 0.5rem;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.grimace-prompt a { font-size: 14px; }
 .grimace-film ~ p code { white-space: nowrap; }
+.grimace-prompt pre,
 .grimace-film ~ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
+  .grimace-prompt { font-size: 13px; padding: 14px; }
+  .grimace-prompt figcaption { font-size: 13px; }
   .grimace-film ~ pre { font-size: 12px; padding: 14px; }
 }
 @media (max-width: 340px) {
+  .grimace-prompt button svg { display: none; }
   .grimace-film ~ pre { font-size: 11px; }
 }

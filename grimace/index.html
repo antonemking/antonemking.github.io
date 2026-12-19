@@ -41,16 +41,22 @@ intro: I built Grimace One to study small changes in the faces of the sheep on m
 <p>The API runs on your computer. Your images stay there. To try it on your own sheep, <a href="mailto:{{ site.email }}?subject=Grimace%20One%20model%20request">email me for the model</a> and tell me what you’d like to study.</p>
 
 {% capture setup_prompt %}{% include_relative setup.txt %}{% endcapture %}
-<div class="grimace-prompt" id="setup-prompt">
-  <button type="button" aria-live="polite" hidden>Copy prompt</button>
-  <details>
-    <summary>Prompt for Claude Code or Codex<span>Try the sample with saved predictions before you have the model.</span></summary>
-    <span role="status"></span>
-    <div class="grimace-prompt-text">{{ setup_prompt | strip | escape }}</div>
-    <a href="setup.txt">Open as plain text</a>
-  </details>
-</div>
-<script src="{{ '/assets/js/grimace-prompt.js' | relative_url }}" defer></script>
+<figure class="grimace-prompt" id="setup-prompt">
+  <figcaption>
+    <span>Claude Code or Codex</span>
+    <button type="button" aria-live="polite" hidden>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="2"/>
+        <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+      </svg>
+      <span>Copy prompt</span>
+    </button>
+    <a href="setup.txt">Plain text</a>
+  </figcaption>
+  <pre><code>{{ setup_prompt | strip | escape }}</code></pre>
+  <div role="status"></div>
+</figure>
+<script src="{{ '/assets/js/grimace-prompt.js' | relative_url }}?v=2" defer></script>
 
 <p>To set up by hand, save <code>grimace.onnx</code> in a new folder with the <a href="serve.py" download>Python script</a>, <a href="compose.yaml" download>Docker Compose file</a> and <a href="sheep.jpg" download>sample JPEG</a>. Start Docker and run this command in that folder.</p>
 

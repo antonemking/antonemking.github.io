@@ -1,7 +1,3 @@
-Set up Grimace One for local sheep facial landmark detection in a new folder. Download serve.py, compose.yaml, sheep.jpg and example.json from https://antonemking.github.io/grimace/ and inspect the files before running anything. Keep images, results and model weights on my machine.
+Set up Grimace One locally from https://antonemking.github.io/grimace/
 
-Write a small Python client that sends a square JPEG as raw bytes to POST http://127.0.0.1:8765/v1/landmarks with Content-Type: image/jpeg. Save the JSON and draw the 36 landmarks on a copy of the image using their x and y pixel coordinates. Leave the original untouched.
-
-First, test the drawing code with sheep.jpg and example.json. Label this output as a saved example. If grimace.onnx is missing, show me where to put it next to serve.py and how to request it at https://antonemking.github.io/grimace/#run-locally. Skip live inference until I have the model.
-
-With the model in place, run docker compose up --wait, check /health and run the client on sheep.jpg. Verify that all 36 points have a name, x, y and confidence. Add a README with exact setup, example, prediction and shutdown commands (docker compose down). Exclude weights and generated outputs from Git.
+Write a Python client that draws the 36 landmarks from example.json on a copy of sheep.jpg. If grimace.onnx is available, start the API with Docker Compose and test the client on sheep.jpg. Otherwise, show me how to request the model.
